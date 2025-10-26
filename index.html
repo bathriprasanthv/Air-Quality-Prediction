@@ -1,0 +1,108 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AirAware — AQI Predictor</title>
+  <style>
+    :root{
+      --bg:#f7f9fc;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --primary:#3b82f6;
+      --primary-600:#2563eb;
+      --border:#e5e7eb;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; padding:24px; background:var(--bg); color:var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      line-height:1.5;
+      min-height:100vh; display:flex; align-items:center; justify-content:center;
+    }
+    .container{ max-width: 920px; width:100%; margin: 0 auto; }
+    .card{
+      background:var(--card); border:1px solid var(--border); border-radius:12px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+      padding:24px;
+    }
+    h2{ margin:0 0 4px; font-weight:700; font-size:28px; }
+    .subtitle{ margin:0 0 24px; color:var(--muted); font-size:14px; }
+
+    /* Form layout */
+    #form{ display:grid; gap:16px; grid-template-columns: repeat(2, minmax(0,1fr)); }
+    @media (max-width: 680px){ #form{ grid-template-columns: 1fr; } }
+    .field{ display:flex; flex-direction:column; }
+    label{ font-size:14px; color:var(--muted); margin-bottom:6px; }
+    input[type="number"]{
+      appearance: textfield;
+      width: 100%;
+      padding: 10px 12px;
+      border:1px solid var(--border); border-radius:10px;
+      background:#f9fafb; color:var(--text);
+      outline:none; transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    input[type="number"]:focus{ border-color:var(--primary); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); background:#fff; }
+
+    /* Actions */
+    .actions{ margin-top:18px; display:flex; gap:12px; justify-content:center; }
+    #predictBtn{
+      padding:11px 16px; border-radius:10px; border:1px solid var(--primary);
+      background:var(--primary); color:#fff; font-weight:600; cursor:pointer;
+      transition: background .15s ease, transform .02s ease;
+    }
+    #predictBtn:hover{ background:var(--primary-600); }
+    #predictBtn:active{ transform: translateY(1px); }
+
+    /* Output */
+    #output{ display:none; margin-top:18px; }
+    .output-card{
+      background:#f3f4f6; border:1px solid var(--border); border-radius:10px;
+      padding:16px; overflow:auto;
+    }
+    pre{ margin:0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size:13px; }
+  </style>
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h2>AirAware — Air Quality Prediction </h2>
+      <p class="subtitle"> Sustainable Cities and Climate Action</p>
+      <div id="form">
+        <div class="field">
+          <label for="temp">Temperature (°C)</label>
+          <input type="number" id="temp" placeholder="Enter temperature">
+        </div>
+        <div class="field">
+          <label for="no2">NO₂ (µg/m³)</label>
+          <input type="number" id="no2" placeholder="Enter NO₂ level">
+        </div>
+        <div class="field">
+          <label for="pm25">PM2.5 (µg/m³)</label>
+          <input type="number" id="pm25" placeholder="Enter PM2.5 level">
+        </div>
+        <div class="field">
+          <label for="co">CO (mg/m³)</label>
+          <input type="number" id="co" placeholder="Enter CO level">
+        </div>
+        <div class="field">
+          <label for="o3">O₃ (Ozone) (µg/m³)</label>
+          <input type="number" id="o3" placeholder="Enter O₃ level">
+        </div>
+        <div class="field">
+          <label for="benzene">Benzene (C₆H₆) (µg/m³)</label>
+          <input type="number" id="benzene" placeholder="Enter Benzene level">
+        </div>
+      </div>
+      <div class="actions">
+        <button id="predictBtn">Predict AQI</button>
+      </div>
+      <div id="output">
+        <div class="output-card"><pre id="outputPre"></pre></div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body></html>
